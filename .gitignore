@@ -1,0 +1,54 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+bin/
+
+# Go module cache
+pkg/mod
+
+# Dependency directories
+vendor/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Coverage output
+coverage.out
+coverage.html
+
+# Build outputs
+build/
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Swagger docs (generated)
+docs/swagger/
+
+# Migration files (optional - uncomment if you want to ignore migrations)
+# migrations/
+
+# Temporary files
+*.tmp
+*.log
+*.pid
+*.seed
+
+# Debug files
+debug
