@@ -41,3 +41,11 @@ func Connect(cfg *config.Config) (*DB, error) {
 	log.Println("Successfully connected to PostgreSQL database")
 	return &DB{db}, nil
 }
+
+// GetDSN returns the PostgreSQL connection string for migrations
+func GetDSN(cfg *config.Config) string {
+	return fmt.Sprintf(
+		"postgres://%s:%s@%s:%d/%s?sslmode=%s",
+		cfg.User, cfg.Password, cfg.Host, cfg.Port, cfg.Name, cfg.SSLMode,
+	)
+}

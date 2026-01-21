@@ -22,24 +22,23 @@ lint:
 
 # Database
 migrate-up:
-	migrate -path migrations -database "$$DATABASE_URL" up
+	go run ./cmd/server
 
 migrate-down:
-	migrate -path migrations -database "$$DATABASE_URL" down
+	go run -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate -path migrations -database "$$DATABASE_URL" down
 
 migrate-create:
-	migrate create -ext sql -dir migrations -seq $(name)
+	go run -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate create -ext sql -dir migrations -seq $(name)
 
 # Run
 run: build
 	./bin/server
 
 dev:
-	air
-
+	air -c .air.toml
 # Swagger
 swagger-gen:
-	swag init
+	swag init -g ./cmd/server/main.go -o docs/
 
 # Clean
 clean:

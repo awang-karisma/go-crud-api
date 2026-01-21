@@ -1,0 +1,13 @@
+[build]
+cmd = "go build -o ./bin/server ./cmd/server"
+entrypoint = "./bin/server"
+
+[log]
+time_format = "2006/01/02 - 15:04:05"
+main_only = true
+
+[misc]
+clean_on_exit = true
+
+[screen]
+clear_on_rebuild = true

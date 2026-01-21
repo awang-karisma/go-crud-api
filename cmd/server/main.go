@@ -5,12 +5,12 @@ import (
 	"os"
 	"time"
 
+	swagger "github.com/gofiber/contrib/swagger"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cors"
 	"github.com/gofiber/fiber/v2/middleware/logger"
 	"github.com/gofiber/fiber/v2/middleware/recover"
 	"github.com/joho/godotenv"
-	fiberSwagger "github.com/swaggo/fiber-swagger"
 
 	"crud-api/internal/config"
 	"crud-api/internal/database"
@@ -42,6 +42,12 @@ func main() {
 	}
 	defer db.Close()
 
+	// Run migrations
+	log.Println("Running database migrations...")
+	if err := database.RunMigrations(cfg); err != nil {
+		log.Fatalf("Failed to run migrations: %v", err)
+	}
+
 	// Create Fiber app
 	app := fiber.New(fiber.Config{
 		AppName:      "CRUD API",
@@ -62,11 +68,14 @@ func main() {
 		AllowHeaders: "Origin,Content-Type,Accept,Authorization",
 	}))
 
+	// Swagger documentation
+	app.Use(swagger.New(swagger.Config{
+		FilePath: "./docs/swagger.json",
+		Path:     "swagger",
+	}))
+
 	// Setup routes
 	routes.SetupRoutes(app, db)
-
-	// Swagger documentation
-	app.Get("/swagger/*", fiberSwagger.WrapHandler)
 
 	// Start server
 	port := os.Getenv("PORT")
