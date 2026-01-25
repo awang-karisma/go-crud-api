@@ -10,7 +10,10 @@ if ! command -v golangci-lint &> /dev/null; then
     export PATH="$GOBIN:$PATH"
 fi
 
-# Run linter
-golangci-lint run ./...
+# Run linter and capture exit code
+if ! golangci-lint run ./...; then
+    echo "Linting failed! Commit aborted."
+    exit 1
+fi
 
 echo "Linting passed!"

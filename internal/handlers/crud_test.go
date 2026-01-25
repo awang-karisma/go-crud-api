@@ -48,7 +48,7 @@ func TestListCrudItems_Success(t *testing.T) {
 	assert.Equal(t, http.StatusOK, resp.StatusCode)
 
 	var apiResp map[string]interface{}
-	json.NewDecoder(resp.Body).Decode(&apiResp)
+	_ = json.NewDecoder(resp.Body).Decode(&apiResp)
 	assert.True(t, apiResp["success"].(bool))
 	assert.NotNil(t, apiResp["data"])
 }
@@ -128,7 +128,7 @@ func TestCreateCrudItem_ValidationError(t *testing.T) {
 
 	app.Post("/api/crud-example", func(c *fiber.Ctx) error {
 		var req map[string]interface{}
-		c.BodyParser(&req)
+		_ = c.BodyParser(&req)
 
 		// Validate required field
 		if req["name"] == nil || req["name"] == "" {
