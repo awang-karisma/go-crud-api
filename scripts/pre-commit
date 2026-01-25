@@ -1,0 +1,19 @@
+#!/bin/bash
+
+echo "Running golangci-lint..."
+
+# Check if golangci-lint is installed
+if ! command -v golangci-lint &> /dev/null; then
+    echo "golangci-lint not found. Installing..."
+    GOBIN=$(go env GOPATH)/bin
+    curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b "$GOBIN" v2.8
+    export PATH="$GOBIN:$PATH"
+fi
+
+# Run linter and capture exit code
+if ! golangci-lint run ./...; then
+    echo "Linting failed! Commit aborted."
+    exit 1
+fi
+
+echo "Linting passed!"

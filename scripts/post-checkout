@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# post-checkout hook - runs after git checkout, git clone, and git pull
+# Updates git hooks from scripts folder
+
+HOOKS_DIR=".git/hooks"
+SCRIPTS_DIR="scripts"
+
+echo "Syncing git hooks from $SCRIPTS_DIR..."
+
+# Ensure hooks directory exists
+mkdir -p "$HOOKS_DIR"
+
+# Sync each hook from scripts folder
+for hook in "$SCRIPTS_DIR"/*; do
+    if [ -f "$hook" ] && [ -x "$hook" ]; then
+        hook_name=$(basename "$hook")
+        cp "$hook" "$HOOKS_DIR/$hook_name"
+        chmod +x "$HOOKS_DIR/$hook_name"
+        echo "  Updated $hook_name"
+    fi
+done
+
+echo "Git hooks synced!"
