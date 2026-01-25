@@ -28,7 +28,7 @@ jobs:
         id: github-tag-action
         uses: mathieudutour/github-tag-action@v6.2
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
 
   deploy:
     runs-on: ubuntu-latest
