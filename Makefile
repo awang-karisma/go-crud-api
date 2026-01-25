@@ -1,4 +1,4 @@
-.PHONY: all build test test-coverage test-race lint migrate-up migrate-down migrate-create run dev swagger-gen clean pre-commit-install
+.PHONY: all build test test-coverage test-race lint migrate-up migrate-down migrate-create run dev swagger-gen clean pre-commit-install lint-install
 
 # Build
 build:
@@ -18,7 +18,7 @@ test-race:
 
 # Lint
 lint:
-	golangci-lint run ./...
+	$(shell go env GOPATH)/bin/golangci-lint run ./...
 
 # Database
 migrate-up:
