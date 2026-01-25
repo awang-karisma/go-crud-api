@@ -97,18 +97,18 @@ jobs:
             echo "value=$BUMP_VERSION" >> $GITHUB_OUTPUT
             echo "tags=ghcr.io/${{ github.repository }}:$BUMP_VERSION" >> $GITHUB_OUTPUT
             echo "tags<<EOF" >> $GITHUB_OUTPUT
-            ghcr.io/${{ github.repository }}:$BUMP_VERSION
-            ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}:v$BUMP_VERSION
-            EOF
+            echo "ghcr.io/${{ github.repository }}:$BUMP_VERSION" >> $GITHUB_OUTPUT
+            echo "ghcr.io/${{ github.repository }}:latest" >> $GITHUB_OUTPUT
+            echo "ghcr.io/${{ github.repository }}:v$BUMP_VERSION" >> $GITHUB_OUTPUT
+            echo "EOF" >> $GITHUB_OUTPUT
           else
             echo "value=${{ github.sha }}" >> $GITHUB_OUTPUT
             echo "tags=ghcr.io/${{ github.repository }}:${{ github.sha }}" >> $GITHUB_OUTPUT
             echo "tags<<EOF" >> $GITHUB_OUTPUT
-            ghcr.io/${{ github.repository }}:${{ github.sha }}
-            ghcr.io/${{ github.repository }}:develop
-            ghcr.io/${{ github.repository }}:${{ github.sha }}-develop
-            EOF
+            echo "ghcr.io/${{ github.repository }}:${{ github.sha }}" >> $GITHUB_OUTPUT
+            echo "ghcr.io/${{ github.repository }}:develop" >> $GITHUB_OUTPUT
+            echo "ghcr.io/${{ github.repository }}:${{ github.sha }}-develop" >> $GITHUB_OUTPUT
+            echo "EOF" >> $GITHUB_OUTPUT
           fi
 
       - name: Build and push Docker image
@@ -132,10 +132,6 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Pull image
-        run: |
-          docker pull ghcr.io/${{ github.repository }}:${{ needs.docker-build-v2.outputs.version }}
 
       - name: Extract metadata for Docker
         id: meta
