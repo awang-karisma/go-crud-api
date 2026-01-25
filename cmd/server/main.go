@@ -10,12 +10,14 @@ import (
 	"github.com/gofiber/fiber/v2/middleware/cors"
 	"github.com/gofiber/fiber/v2/middleware/logger"
 	"github.com/gofiber/fiber/v2/middleware/recover"
-	"github.com/joho/godotenv"
 
 	"crud-api/internal/config"
 	"crud-api/internal/database"
 	"crud-api/internal/routes"
 )
+
+// Version is set at build time via ldflags
+var Version = "dev"
 
 // @title CRUD API Documentation
 // @description This is a sample CRUD API server with Swagger documentation
@@ -27,12 +29,10 @@ import (
 // @in header
 // @name Authorization
 func main() {
-	// Load environment variables
-	if err := godotenv.Load(); err != nil {
-		log.Println("Warning: .env file not found, using system environment variables")
-	}
+	// Log version info
+	log.Printf("CRUD API Version: %s", Version)
 
-	// Load configuration
+	// Load configuration (godotenv.Load() is called inside LoadConfig)
 	cfg := config.LoadConfig()
 
 	// Connect to database
