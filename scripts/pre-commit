@@ -1,0 +1,16 @@
+#!/bin/bash
+
+echo "Running golangci-lint..."
+
+# Check if golangci-lint is installed
+if ! command -v golangci-lint &> /dev/null; then
+    echo "golangci-lint not found. Installing..."
+    GOBIN=$(go env GOPATH)/bin
+    curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b "$GOBIN" v1.64.5
+    export PATH="$GOBIN:$PATH"
+fi
+
+# Run linter
+golangci-lint run ./...
+
+echo "Linting passed!"

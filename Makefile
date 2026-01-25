@@ -1,4 +1,4 @@
-.PHONY: all build test test-coverage test-race lint migrate-up migrate-down migrate-create run dev swagger-gen clean
+.PHONY: all build test test-coverage test-race lint migrate-up migrate-down migrate-create run dev swagger-gen clean pre-commit-install
 
 # Build
 build:
@@ -44,3 +44,9 @@ swagger-gen:
 clean:
 	rm -rf bin/
 	rm -f coverage.out coverage.html
+
+# Pre-commit hook
+pre-commit-install:
+	-cp scripts/pre-commit .git/hooks/pre-commit
+	chmod +x .git/hooks/pre-commit
+	echo "Pre-commit hook installed!"
