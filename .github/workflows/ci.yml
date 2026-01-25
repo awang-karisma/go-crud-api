@@ -78,13 +78,25 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Determine VERSION
+      - name: Determine VERSION and TAGS
         id: version
         run: |
           if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
             echo "value=${{ needs.bump-version.outputs.version }}" >> $GITHUB_OUTPUT
+            echo "tags=ghcr.io/${{ github.repository }}:${{ needs.bump-version.outputs.version }}" >> $GITHUB_OUTPUT
+            echo "tags<<EOF" >> $GITHUB_OUTPUT
+            ghcr.io/${{ github.repository }}:${{ needs.bump-version.outputs.version }}
+            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:v${{ needs.bump-version.outputs.version }}
+            EOF
           else
             echo "value=${{ github.sha }}" >> $GITHUB_OUTPUT
+            echo "tags=ghcr.io/${{ github.repository }}:${{ github.sha }}" >> $GITHUB_OUTPUT
+            echo "tags<<EOF" >> $GITHUB_OUTPUT
+            ghcr.io/${{ github.repository }}:${{ github.sha }}
+            ghcr.io/${{ github.repository }}:develop
+            ghcr.io/${{ github.repository }}:${{ github.sha }}-develop
+            EOF
           fi
 
       - name: Build and push Docker image
@@ -92,7 +104,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ github.repository }}:${{ steps.version.outputs.value }}
+          tags: ${{ steps.version.outputs.tags }}
 
   docker-publish:
     runs-on: ubuntu-latest
@@ -121,10 +133,12 @@ jobs:
           tags: |
             type=sha,event=branch,enable={{ !github.event.repository.fork }}
             type=ref,event=branch,pattern=main,enable={{ !github.event.repository.fork }}
+            type=ref,event=branch,pattern=develop,enable={{ !github.event.repository.fork }}
             type=semver,pattern={{version}},enable={{ !github.event.repository.fork }}
             type=semver,pattern={{major}}.{{minor}},enable={{ !github.event.repository.fork }}
             type=semver,pattern={{major}},enable={{ !github.event.repository.fork }}
             type=semver,pattern=latest,enable={{ !github.event.repository.fork }},priority=20
+            type=raw,value=develop,enable={{ !github.event.repository.fork }},priority=30
 
       - name: Tag and push additional Docker tags
         run: |
